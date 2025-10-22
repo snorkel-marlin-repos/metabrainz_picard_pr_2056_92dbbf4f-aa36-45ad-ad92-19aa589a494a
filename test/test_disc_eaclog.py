@@ -26,8 +26,6 @@ from test.picardtestcase import (
 )
 
 from picard.disc.eaclog import (
-    NotSupportedTOCError,
-    calculate_mb_toc_numbers,
     filter_toc_entries,
     toc_from_file,
 )
@@ -74,21 +72,6 @@ class TestFilterTocEntries(PicardTestCase):
         self.assertTrue(isinstance(result, Iterator))
         entries = list(result)
         self.assertEqual(test_entries, entries)
-
-
-class TestCalculateMbTocNumbers(PicardTestCase):
-
-    def test_calculate_mb_toc_numbers(self):
-        self.assertEqual((1, 3, 60890, 150, 25064, 43611), calculate_mb_toc_numbers(test_entries))
-
-    def test_calculate_mb_toc_numbers_invalid_track_numbers(self):
-        entries = [{'num': '1'}, {'num': '3'}, {'num': '4'}]
-        with self.assertRaises(NotSupportedTOCError):
-            calculate_mb_toc_numbers(entries)
-
-    def test_calculate_mb_toc_numbers_empty_entries(self):
-        with self.assertRaises(NotSupportedTOCError):
-            calculate_mb_toc_numbers([])
 
 
 class TestTocFromFile(PicardTestCase):
